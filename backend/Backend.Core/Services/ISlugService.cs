@@ -3,5 +3,5 @@ namespace Backend.Core.Services;
 public interface ISlugService
 {
     string Encode(long id);
-    long? Decode(string slug);
+    bool TryDecode(string slug, out long id);
 }

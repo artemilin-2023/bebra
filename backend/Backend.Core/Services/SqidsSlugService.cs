@@ -20,10 +20,14 @@ public class SqidsSlugService : ISlugService
 
     public string Encode(long id) => _encoder.Encode(id);
 
-    public long? Decode(string slug)
+    public bool TryDecode(string slug, out long id)
     {
         if (_encoder.Decode(slug) is [var number] && slug == _encoder.Encode(number))
-            return number;
-        return null;
+        {
+            id = number;
+            return true;
+        }
+        id = -1;
+        return false;
     }
 }

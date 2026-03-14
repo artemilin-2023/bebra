@@ -44,8 +44,7 @@ public class ShareLinksController : ControllerBase
     [HttpGet("{slug}")]
     public async Task<IActionResult> GetBySlug(string slug)
     {
-        var linkId = _slugService.Decode(slug);
-        if (linkId is null) return NotFound();
+        if(!_slugService.TryDecode(slug, out var linkId)) return NotFound();
         var link = await _db.ShareLinks.FirstOrDefaultAsync(x => x.Id == linkId);
         if (link is null) return NotFound();
 
@@ -65,8 +64,7 @@ public class ShareLinksController : ControllerBase
     [HttpPost("{slug}/revoke")]
     public async Task<IActionResult> Revoke(string slug)
     {
-        var linkId = _slugService.Decode(slug);
-        if (linkId is null) return NotFound();
+        if (!_slugService.TryDecode(slug, out var linkId)) return NotFound();
         var link = await _db.ShareLinks.FirstOrDefaultAsync(x => x.Id == linkId);
         if (link is null) return NotFound();
 
@@ -86,8 +84,7 @@ public class ShareLinksController : ControllerBase
 
     private async Task<IActionResult> ExecuteCommand(string slug, SharePermissionType needed, string action)
     {
-        var linkId = _slugService.Decode(slug);
-        if (linkId is null) return NotFound();
+        if (!_slugService.TryDecode(slug, out var linkId)) return NotFound();
         var link = await _db.ShareLinks.FirstOrDefaultAsync(x => x.Id == linkId);
         if (link is null) return NotFound();
         if (link.IsRevoked) return BadRequest("Link revoked");

@@ -1,4 +1,4 @@
-namespace Backend.Core.Services;
+namespace Backend.Application.Abstractions;
 
 public interface ISlugService
 {

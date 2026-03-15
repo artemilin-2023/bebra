@@ -18,12 +18,14 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Backend.Application\Backend.Application.csproj" />
+    <ProjectReference Include="..\Backend.Contracts.Api\Backend.Contracts.Api.csproj" />
     <ProjectReference Include="..\Backend.Core\Backend.Core.csproj" />
-    <ProjectReference Include="..\Backend.Data\Backend.Data.csproj" />
+    <ProjectReference Include="..\Backend.Data\Backend.Common.Infrastructure.csproj" />
+    <ProjectReference Include="..\Backend.Infrastructure.PostgreSql\Backend.Infrastructure.PostgreSql.csproj" />
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Contracts/" />
     <Folder Include="Controllers/" />
   </ItemGroup>
 

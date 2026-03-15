@@ -1,7 +1,9 @@
+using Backend.Core.Abstractions;
+
 namespace Backend.Core.Entities;
 
-public class User
+public class User :
+    EntityBase<Guid>
 {
-    public Guid Id { get; set; } = Guid.NewGuid();
     public string DisplayName { get; set; } = "demo-user";
 }

@@ -1,5 +1,11 @@
 <Solution>
+  <Folder Name="/Common/">
+    <Project Path="Backend.Common.Enums/Backend.Common.Enums.csproj" Id="d209867b-68b6-4299-8066-df00b702d801" />
+    <Project Path="Backend.Data/Backend.Common.Infrastructure.csproj" />
+  </Folder>
   <Project Path="Backend.Api/Backend.Api.csproj" />
+  <Project Path="Backend.Application/Backend.Application.csproj" Id="99b527ac-cd6b-47cf-ae8c-0089df61055d" />
+  <Project Path="Backend.Contracts.Api/Backend.Contracts.Api.csproj" Id="721c4c68-1e53-4136-8dab-87091fb8b640" />
   <Project Path="Backend.Core/Backend.Core.csproj" />
-  <Project Path="Backend.Data/Backend.Data.csproj" />
+  <Project Path="Backend.Infrastructure.PostgreSql/Backend.Infrastructure.PostgreSql.csproj" Id="3ef5fb58-6cea-43bc-a171-9c57d70bbb01" />
 </Solution>

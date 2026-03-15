@@ -1,7 +1,8 @@
 using Sqids;
 using Microsoft.Extensions.Options;
+using Backend.Application.Abstractions;
 
-namespace Backend.Core.Services;
+namespace Backend.Application.Services;
 
 public class SqidsSlugService : ISlugService
 {

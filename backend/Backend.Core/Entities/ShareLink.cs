@@ -1,9 +1,13 @@
+using Backend.Core.Abstractions;
+
 namespace Backend.Core.Entities;
 
-public class ShareLink
+public class ShareLink :
+    EntityBase<long>
 {
-    public long Id { get; set; }
-    public Guid OwnerUserId { get; set; }
+    public Guid OwnerId { get; set; }
     public bool IsRevoked { get; set; }
-    public DateTime CreatedAtUtc { get; set; } = DateTime.UtcNow;
+    public DateTime CreatedAt { get; set; }
+
+    public User Owner { get; set; } = null!;
 }

@@ -1,4 +1,4 @@
-namespace Backend.Core.Options;
+namespace Backend.Application.Options;
 
 public class SqidsOptions
 {

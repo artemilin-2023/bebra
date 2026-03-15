@@ -1,29 +1,10 @@
-using Backend.Core.Options;
-using Backend.Core.Services;
-using Backend.Data;
-using Microsoft.EntityFrameworkCore;
+using Backend.Api.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
+var services = builder.Services;
+var configuration = builder.Configuration;
 
-builder.Services.AddControllers();
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
-
-builder.Services.AddDbContext<AppDbContext>(opt =>
-    opt.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
-
-builder.Services.AddCors(options =>
-{
-    options.AddPolicy("dev", p => p
-        .WithOrigins("http://localhost:3000")
-        .AllowAnyHeader()
-        .AllowAnyMethod());
-});
-
-builder.Services.Configure<SqidsOptions>(
-    builder.Configuration.GetSection(SqidsOptions.SectionName));
-
-builder.Services.AddSingleton<ISlugService, SqidsSlugService>();
+services.AddHostDependenies();
 
 var app = builder.Build();
 

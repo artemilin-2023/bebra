@@ -1,7 +1,9 @@
+using Backend.Common.Enums;
+using Backend.Common.Infrastructure.Configurators;
 using Backend.Core.Entities;
 using Microsoft.EntityFrameworkCore;
 
-namespace Backend.Data;
+namespace Backend.Infrastructure.PostgreSql.Context;
 
 public class AppDbContext : DbContext
 {
@@ -11,4 +13,9 @@ public class AppDbContext : DbContext
     public DbSet<ShareLink> ShareLinks => Set<ShareLink>();
     public DbSet<ShareLinkPermission> ShareLinkPermissions => Set<ShareLinkPermission>();
     public DbSet<AccessLog> AccessLogs => Set<AccessLog>();
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        modelBuilder.HasEnumType<SharePermissionType>();
+    }
 }

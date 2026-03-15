@@ -1,6 +1,7 @@
+using Backend.Common.Enums;
 using Backend.Core.Entities;
 
-namespace Backend.Core.Services;
+namespace Backend.Application.Services;
 
 public static class PermissionEvaluator
 {

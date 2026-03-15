@@ -1,10 +1,14 @@
+using Backend.Core.Abstractions;
+
 namespace Backend.Core.Entities;
 
-public class AccessLog
+public class AccessLog :
+    EntityBase<Guid>
 {
-    public Guid Id { get; set; } = Guid.NewGuid();
     public long ShareLinkId { get; set; }
     public string Action { get; set; } = string.Empty;
     public bool Success { get; set; }
-    public DateTime TimestampUtc { get; set; } = DateTime.UtcNow;
+    public DateTime Timestamp { get; set; }
+
+    public ShareLink ShareLink { get; set; } = null!;
 }
